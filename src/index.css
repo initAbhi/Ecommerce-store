@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic E-commerce Design System - Premium & Sophisticated */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    /* Primary Color Palette - Deep Space & Electric */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    
+    /* Glass Morphism Base */
+    --glass-background: 0 0% 8%;
+    --glass-border: 0 0% 20%;
+    --glass-shadow: 0 0% 0%;
+    
+    /* Electric Accent System */
+    --primary: 230 100% 65%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 230 100% 75%;
+    
+    /* Sophisticated Neutrals */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+    
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
+    
+    /* Premium Accents */
+    --accent: 160 100% 45%;
+    --accent-foreground: 0 0% 98%;
+    --accent-glow: 160 100% 55%;
+    
+    /* Gold Luxury Accent */
+    --luxury: 45 100% 65%;
+    --luxury-foreground: 0 0% 8%;
+    --luxury-glow: 45 100% 75%;
+    
+    /* Functional Colors */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --warning: 35 100% 55%;
+    --warning-foreground: 0 0% 8%;
+    
+    --success: 120 60% 50%;
+    --success-foreground: 0 0% 98%;
+    
+    /* Interface Elements */
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 95%;
+    
+    --border: 0 0% 15%;
+    --input: 0 0% 8%;
+    --ring: 230 100% 65%;
+    
+    --radius: 0.75rem;
+    
+    /* Advanced Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(230 100% 65%) 0%, hsl(230 100% 75%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(160 100% 45%) 0%, hsl(160 100% 55%) 100%);
+    --gradient-luxury: linear-gradient(135deg, hsl(45 100% 65%) 0%, hsl(45 100% 75%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0 0% 100% / 0.1) 0%, hsla(0 0% 100% / 0.05) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(230 100% 10%) 0%, hsl(0 0% 3%) 50%, hsl(160 50% 8%) 100%);
+    
+    /* Shadows & Effects */
+    --shadow-glass: 0 8px 32px hsla(0 0% 0% / 0.3);
+    --shadow-glow-primary: 0 0 40px hsla(230 100% 65% / 0.3);
+    --shadow-glow-accent: 0 0 40px hsla(160 100% 45% / 0.3);
+    --shadow-glow-luxury: 0 0 40px hsla(45 100% 65% / 0.3);
+    --shadow-elegant: 0 25px 50px -12px hsla(0 0% 0% / 0.4);
+    
+    /* Animation Timings */
+    --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border transition-colors;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-accent);
+  }
+}
+
+@layer components {
+  /* Glass Morphism Effects */
+  .glass-card {
+    background: hsla(0 0% 100% / 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(0 0% 100% / 0.1);
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .glass-nav {
+    background: hsla(0 0% 8% / 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid hsla(0 0% 100% / 0.1);
+  }
+  
+  /* Magnetic Button Effect */
+  .magnetic-btn {
+    position: relative;
+    transition: var(--transition-smooth);
+    overflow: hidden;
+  }
+  
+  .magnetic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    z-index: -1;
+  }
+  
+  .magnetic-btn:hover::before {
+    opacity: 1;
+  }
+  
+  .magnetic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-primary);
+  }
+  
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  /* Particle Background */
+  .particle-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .particle-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsla(230 100% 65% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsla(160 100% 45% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, hsla(45 100% 65% / 0.1) 0%, transparent 50%);
+    animation: particles 20s linear infinite;
+  }
+  
+  @keyframes particles {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-10px) rotate(120deg); }
+    66% { transform: translateY(10px) rotate(240deg); }
+  }
+  
+  /* Glowing Text Effect */
+  .glow-text {
+    text-shadow: 
+      0 0 10px hsla(230 100% 65% / 0.5),
+      0 0 20px hsla(230 100% 65% / 0.3),
+      0 0 30px hsla(230 100% 65% / 0.1);
+  }
+  
+  /* Holographic Border Effect */
+  .holographic-border {
+    position: relative;
+    background: linear-gradient(45deg, transparent 30%, hsla(230 100% 65% / 0.5) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: holographic 3s linear infinite;
+  }
+  
+  @keyframes holographic {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  /* Smooth Parallax */
+  .parallax-slow {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  
+  /* Premium Fade In Animation */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Staggered Animation Delays */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+}
